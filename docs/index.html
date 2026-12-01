@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Makine sürücüleri, frekans invertörleri, servo ve step motor sürücüleri için teknik rehber, parametre tabloları ve hata kodları.">
+<meta name="keywords" content="makine sürücü, frekans invertörü, VFD, servo motor, step motor, otomasyon, PLC, inverter parametre">
+<title>Makine Sürücü Rehberi</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:#0d1117;color:#e6edf3;line-height:1.7}
+header{background:#161b22;border-bottom:1px solid #21262d;padding:32px 0;text-align:center}
+header h1{font-size:2rem;font-weight:700;color:#f0f6fc;margin-bottom:8px}
+header p{color:#8b949e;font-size:1rem;max-width:600px;margin:0 auto}
+.badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:0.75rem;margin:4px;font-weight:600}
+.b-blue{background:#0366d6;color:#fff}
+.b-green{background:#2ea44f;color:#fff}
+.b-orange{background:#e36209;color:#fff}
+nav{background:#161b22;border-bottom:1px solid #21262d;padding:0 24px;display:flex;gap:0;overflow-x:auto}
+nav a{color:#8b949e;text-decoration:none;padding:14px 20px;font-size:0.9rem;white-space:nowrap;border-bottom:2px solid transparent}
+nav a:hover{color:#f0f6fc;border-bottom-color:#f78166}
+.container{max-width:1000px;margin:0 auto;padding:40px 24px}
+.card{background:#161b22;border:1px solid #21262d;border-radius:8px;padding:28px;margin-bottom:24px}
+.card h2{color:#f0f6fc;font-size:1.25rem;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid #21262d}
+.card h3{color:#79c0ff;font-size:1rem;margin:20px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:0.875rem}
+th{background:#21262d;color:#8b949e;padding:10px 12px;text-align:left;font-weight:600}
+td{padding:9px 12px;border-bottom:1px solid #21262d}
+tr:hover td{background:#1c2128}
+.ok{color:#3fb950}.warn{color:#d29922}.err{color:#f85149}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:16px}
+.mini-card{background:#21262d;border-radius:6px;padding:16px}
+.mini-card h4{color:#79c0ff;margin-bottom:8px;font-size:0.95rem}
+.mini-card p{color:#8b949e;font-size:0.85rem}
+footer{text-align:center;padding:32px;color:#8b949e;font-size:0.85rem;border-top:1px solid #21262d;margin-top:40px}
+footer a{color:#58a6ff;text-decoration:none}
+code{background:#21262d;padding:2px 6px;border-radius:4px;font-size:0.85rem;color:#79c0ff}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Makine Sürücü Rehberi</h1>
+<p>Frekans invertörleri, servo sürücüler ve step motor sürücüleri için teknik referans kaynağı</p>
+<div style="margin-top:16px">
+<span class="badge b-blue">VFD / Inverter</span>
+<span class="badge b-green">Servo Sürücü</span>
+<span class="badge b-orange">Step Motor</span>
+</div>
+</header>
+
+<nav>
+<a href="#vfd">Frekans İnvertörü</a>
+<a href="#servo">Servo Sürücü</a>
+<a href="#step">Step Motor</a>
+<a href="#hatalar">Hata Kodları</a>
+<a href="#markalar">Markalar</a>
+</nav>
+
+<div class="container">
+
+<div class="grid">
+<div class="mini-card">
+<h4>Frekans İnvertörü (VFD)</h4>
+<p>AC motorların hızını ve momentini kontrol eden güç elektroniği cihazı. Enerji tasarrufu ve yumuşak start sağlar.</p>
+</div>
+<div class="mini-card">
+<h4>Servo Sürücü</h4>
+<p>Encoder geri bildirimiyle konum, hız ve moment kontrolü. CNC tezgah, robot kol ve hassas konumlama uygulamaları.</p>
+</div>
+<div class="mini-card">
+<h4>Step Motor Sürücü</h4>
+<p>Adım adım hareket, açık döngü kontrol. 3D yazıcı, lazer kesici, CNC router uygulamaları.</p>
+</div>
+</div>
+
+<div class="card" id="vfd">
+<h2>Frekans İnvertörü Temel Parametreler</h2>
+<table>
+<tr><th>Parametre</th><th>Açıklama</th><th>Varsayılan</th><th>Önerilen</th></tr>
+<tr><td><code>P00.00</code></td><td>Kontrol modu</td><td>0</td><td>0=V/f, 1=Vektör</td></tr>
+<tr><td><code>P00.03</code></td><td>Maksimum frekans</td><td>50 Hz</td><td>50–60 Hz</td></tr>
+<tr><td><code>P01.00</code></td><td>Hızlanma süresi</td><td>10 s</td><td>5–30 s</td></tr>
+<tr><td><code>P01.01</code></td><td>Yavaşlama süresi</td><td>10 s</td><td>5–30 s</td></tr>
+<tr><td><code>P02.00</code></td><td>Motor gücü</td><td>—</td><td>Namplaketten</td></tr>
+<tr><td><code>P02.01</code></td><td>Motor gerilimi</td><td>380 V</td><td>Namplaketten</td></tr>
+<tr><td><code>P02.03</code></td><td>Motor devri</td><td>1500 rpm</td><td>Namplaketten</td></tr>
+</table>
+</div>
+
+<div class="card" id="hatalar">
+<h2>VFD Hata Kodları</h2>
+<table>
+<tr><th>Kod</th><th>Hata</th><th>Neden</th><th>Çözüm</th></tr>
+<tr><td><span class="err">OC1</span></td><td>Hızlanmada aşırı akım</td><td>Hızlanma süresi kısa</td><td>P01.00 artır</td></tr>
+<tr><td><span class="err">OC2</span></td><td>Yavaşlamada aşırı akım</td><td>Yavaşlama süresi kısa</td><td>P01.01 artır</td></tr>
+<tr><td><span class="err">OV2</span></td><td>Yavaşlamada aşırı gerilim</td><td>Fren direnci yok</td><td>Fren direnci ekle</td></tr>
+<tr><td><span class="warn">OH1</span></td><td>Aşırı ısınma</td><td>Fan arızası</td><td>Fan temizle/değiştir</td></tr>
+<tr><td><span class="warn">OL1</span></td><td>Motor aşırı yük</td><td>Motor küçük</td><td>Motor boyutunu artır</td></tr>
+<tr><td><span class="err">GF</span></td><td>Toprak kaçağı</td><td>Kablo izolasyon hatası</td><td>Kabloları kontrol et</td></tr>
+</table>
+</div>
+
+<div class="card" id="markalar">
+<h2>VFD Marka Karşılaştırması</h2>
+<table>
+<tr><th>Marka</th><th>Fiyat</th><th>Destek</th><th>Profinet</th><th>Verim</th></tr>
+<tr><td>Siemens SINAMICS</td><td>Yüksek</td><td class="ok">Mükemmel</td><td class="ok">Evet</td><td class="ok">A+++</td></tr>
+<tr><td>ABB ACS880</td><td>Yüksek</td><td class="ok">Mükemmel</td><td class="ok">Evet</td><td class="ok">A+++</td></tr>
+<tr><td>Danfoss FC302</td><td>Yüksek</td><td class="ok">İyi</td><td class="ok">Evet</td><td class="ok">A+++</td></tr>
+<tr><td>Delta C2000</td><td>Orta</td><td class="ok">İyi</td><td class="ok">Evet</td><td class="warn">A++</td></tr>
+<tr><td>INVT GD20</td><td>Düşük</td><td class="warn">Orta</td><td class="warn">Bazı</td><td class="warn">A+</td></tr>
+</table>
+</div>
+
+</div>
+
+<footer>
+<p>Makine Sürücü Rehberi &mdash; Açık kaynak teknik referans</p>
+<p style="margin-top:8px">
+<a href="https://github.com/makine-surucu-otomasyon/makine-surucu-rehberi">GitHub</a> &nbsp;|&nbsp;
+<a href="https://github.com/makine-surucu-otomasyon/makine-surucu-rehberi/issues">Soru Sor</a> &nbsp;|&nbsp;
+<a href="https://github.com/makine-surucu-otomasyon">Profil</a>
+</p>
+</footer>
+
+</body>
+</html>
